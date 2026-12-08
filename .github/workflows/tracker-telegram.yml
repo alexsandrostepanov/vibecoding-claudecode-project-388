@@ -15,6 +15,6 @@ jobs:
       - name: Send price summary
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TRACKER_SUMMARY: ${{ github.event.client_payload.summary }}
         run: python3 send.py -- "$TRACKER_SUMMARY"
